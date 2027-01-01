@@ -1930,6 +1930,17 @@ If this is nil, no message will be displayed."
 Each element in the list should be a list of strings or pairs
 `:KEYWORD VALUE', like what `fancy-splash-insert' accepts.")
 
+(defun startup-repository-version ()
+  "Return a line naming the commit Emacs was built from, or an empty string."
+  (if emacs-repository-version
+      (format "Commit %s%s\n"
+              (substring emacs-repository-version
+                         0 (min 11 (length emacs-repository-version)))
+              (if (member emacs-repository-branch '(nil "HEAD"))
+                  ""
+                (format " of %s" emacs-repository-branch)))
+    ""))
+
 (defconst fancy-about-text
   `((:face (variable-pitch font-lock-comment-face)
      "This is "
@@ -1960,6 +1971,7 @@ Each element in the list should be a list of strings or pairs
           (fill-region (point-min) (point-max))
           (buffer-string)))
      "\n"
+     ,(lambda () (startup-repository-version))
      :face (variable-pitch (:height 0.8))
      ,(lambda () emacs-copyright)
      "\n\n"
@@ -2634,7 +2646,8 @@ Type \\[describe-distribution] for information on "))
   (insert "."))
 
 (defun normal-about-screen ()
-  (insert "\n" (emacs-version) "\n" emacs-copyright "\n\n")
+  (insert "\n" (emacs-version) "\n" (startup-repository-version)
+          emacs-copyright "\n\n")
 
   (insert "To follow a link, click Mouse-1 on it, or move to it and type RET.\n\n")
 

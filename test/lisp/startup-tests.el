@@ -71,4 +71,19 @@
                   (buffer-string))))
     (should (equal output "nil\n"))))
 
+(ert-deftest startup-tests-repository-version ()
+  "About Emacs names the commit and branch, as far as they are known."
+  (let ((emacs-repository-version "0123456789abcdef0123456789abcdef01234567")
+        (emacs-repository-branch "master"))
+    (should (equal (startup-repository-version)
+                   "Commit 0123456789a of master\n"))
+    (with-temp-buffer
+      (normal-about-screen)
+      (goto-char (point-min))
+      (should (search-forward "Commit 0123456789a of master\n" nil t)))
+    (let ((emacs-repository-branch "HEAD"))
+      (should (equal (startup-repository-version) "Commit 0123456789a\n")))
+    (let ((emacs-repository-version nil))
+      (should (equal (startup-repository-version) "")))))
+
 ;;; startup-tests.el ends here
