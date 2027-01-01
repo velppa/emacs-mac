@@ -5272,6 +5272,19 @@ frame_parm_handler mac_frame_parm_handlers[] =
      ns-transparent-titlebar
    */
   mac_set_transparent_titlebar,
+  /* Parameters without a handler, display to buried-buffer-list.  */
+  NULL,
+  NULL,
+  NULL,
+  NULL,
+  NULL,
+  NULL,
+  NULL,
+  NULL,
+  NULL,
+  NULL,
+  NULL,
+  NULL,
 };
 
 void
